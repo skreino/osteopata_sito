@@ -76,23 +76,17 @@ const people = [
   {
     title: "Vita quotidiana",
     text: "Per chi sente il corpo rigido dopo lavoro, guida, stress o posture mantenute.",
-    img: "/images/bonfanti-consulenza.jpg",
-    fallback:
-      "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=82",
+    img: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=82",
   },
   {
     title: "Sport e movimento",
     text: "Per chi vuole tornare ad allenarsi con più controllo e meno paura del carico.",
-    img: "/images/bonfanti-trattamento-lettino.jpg",
-    fallback:
-      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=82",
+    img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=82",
   },
   {
     title: "Prevenzione",
     text: "Per chi vuole preservare mobilità, autonomia e ascolto del proprio corpo.",
-    img: "/images/bonfanti-scheletro.jpg",
-    fallback:
-      "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1200&q=82",
+    img: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1200&q=82",
   },
 ];
 
@@ -117,25 +111,14 @@ const reviews = [
 
 function Photo({
   src,
-  fallback,
   alt,
   className,
 }: {
   src: string;
-  fallback: string;
   alt: string;
   className?: string;
 }) {
-  return (
-    <img
-      className={className}
-      src={src}
-      alt={alt}
-      onError={(event) => {
-        event.currentTarget.src = fallback;
-      }}
-    />
-  );
+  return <img className={className} src={src} alt={alt} />;
 }
 
 export default function Home() {
@@ -144,8 +127,7 @@ export default function Home() {
       <section className="hero-shell">
         <Photo
           className="hero-photo"
-          src="/images/bonfanti-trattamento-collo.jpg"
-          fallback={fallbackHero}
+          src={fallbackHero}
           alt="Paolo Bonfanti durante un trattamento osteopatico"
         />
         <div className="hero-overlay" />
@@ -244,7 +226,6 @@ export default function Home() {
               <article key={item.title}>
                 <Photo
                   src={item.img}
-                  fallback={item.fallback}
                   alt={`Foto dello studio per ${item.title}`}
                 />
                 <div>

@@ -528,20 +528,42 @@ h3 {
 
 .reviews-section {
   padding-top: clamp(54px, 7vw, 100px);
+  overflow: hidden;
 }
 
 .reviews-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
+  display: flex;
   gap: 16px;
+  overflow-x: auto;
+  padding: 0 0 18px;
+  scroll-padding-left: 0;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(77, 123, 245, 0.65) rgba(16, 18, 20, 0.08);
+}
+
+.reviews-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.reviews-grid::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(16, 18, 20, 0.08);
+}
+
+.reviews-grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(77, 123, 245, 0.65);
 }
 
 .reviews-grid article {
+  flex: 0 0 calc((100% - 32px) / 3);
   min-height: 292px;
   border: 1px solid var(--line);
   border-radius: 32px;
   background: var(--card);
   padding: 32px;
+  scroll-snap-align: start;
 }
 
 .reviews-grid article:first-child {
@@ -678,9 +700,12 @@ h3 {
     grid-row: auto;
   }
 
-  .booking-steps,
-  .reviews-grid {
+  .booking-steps {
     grid-template-columns: 1fr;
+  }
+
+  .reviews-grid article {
+    flex-basis: calc((100% - 16px) / 2);
   }
 }
 
@@ -741,6 +766,15 @@ h3 {
   .bento-grid,
   .studio-photos {
     grid-template-columns: 1fr;
+  }
+
+  .reviews-grid {
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+
+  .reviews-grid article {
+    flex-basis: min(86vw, 360px);
   }
 
   .bento-grid article {
