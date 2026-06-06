@@ -114,8 +114,8 @@ export default function Home() {
       <section className="hero-shell">
         <img
           className="hero-photo"
-          src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=2200&q=88"
-          alt="Corpo in movimento con luce naturale, placeholder hero per Bonfanti Osteopatia"
+          src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=2200&q=88"
+          alt="Placeholder editoriale di trattamento sanitario manuale in studio luminoso"
         />
         <div className="hero-overlay" />
 
@@ -140,7 +140,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <p>Osteopata a Busnago</p>
+          <p className="hero-label">Osteopata a Busnago</p>
           <h1>
             Muoversi meglio.
             <br />
@@ -148,17 +148,24 @@ export default function Home() {
           </h1>
           <div className="hero-bottom">
             <span>
-              Trattamenti osteopatici per dolore, rigidita, postura e recupero
-              funzionale.
+              Osteopatia per chi convive con dolore, rigidita o limitazioni nei
+              movimenti e desidera ritrovare equilibrio e benessere.
             </span>
-            <a href={whatsappUrl}>Prenota una visita</a>
+            <div className="hero-actions">
+              <a className="hero-primary" href={whatsappUrl}>
+                Prenota una visita
+              </a>
+              <a className="hero-secondary" href="#dove-siamo">
+                Scopri lo studio
+              </a>
+            </div>
           </div>
         </motion.div>
 
         <div className="hero-benefits" aria-label="Benefici principali">
-          <span>Valutazione manuale</span>
-          <span>Approccio personalizzato</span>
-          <span>Studio presso Il Globo</span>
+          <span>✓ Valutazione manuale</span>
+          <span>✓ Approccio personalizzato</span>
+          <span>✓ Studio presso Il Globo</span>
         </div>
       </section>
 
