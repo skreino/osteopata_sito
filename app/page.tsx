@@ -8,6 +8,7 @@ import introImage from "../immagini/unnamed (5).webp";
 import kneeImage from "../immagini/unnamed (3).webp";
 import neckImage from "../immagini/unnamed (4).webp";
 import skeletonImage from "../immagini/unnamed (1).webp";
+import portraitImage from "../immagini/unnamed (9).webp";
 
 const whatsappUrl = "https://wa.me/393407974751";
 const mapsUrl =
@@ -24,25 +25,62 @@ const fadeUp = {
 } as const;
 
 const methods = [
-  ["01", "Ascolto", "Sintomi, abitudini, lavoro e storia personale prima di iniziare."],
-  ["02", "Valutazione", "Il movimento viene osservato per capire dove il corpo compensa."],
-  ["03", "Trattamento", "Tecniche manuali proporzionate alla persona e al momento."],
-  ["04", "Indicazioni", "Poche indicazioni pratiche da portare nella quotidianita."],
+  [
+    "01",
+    "Ascolto",
+    "Sintomi, abitudini, lavoro e storia personale prima di iniziare.",
+  ],
+  [
+    "02",
+    "Valutazione",
+    "Il movimento viene osservato per capire dove il corpo compensa.",
+  ],
+  [
+    "03",
+    "Trattamento",
+    "Tecniche manuali proporzionate alla persona e al momento.",
+  ],
+  [
+    "04",
+    "Indicazioni",
+    "Poche indicazioni pratiche da portare nella quotidianità.",
+  ],
 ];
 
 const treatments = [
-  ["Schiena e zona lombare", "Rigidita, fastidi ricorrenti e difficolta nei movimenti quotidiani."],
-  ["Collo e spalle", "Tensioni cervicali, lavoro al computer e limitazione del movimento."],
-  ["Postura", "Non una posizione perfetta, ma piu liberta e consapevolezza."],
-  ["Sportivi", "Sovraccarichi, recupero e ritorno graduale all'attivita."],
-  ["Sciatalgia", "Un approccio prudente per capire cosa irrita la zona e come gestirla."],
-  ["Mobilita e prevenzione", "Sedute mirate per mantenere movimento e benessere nel tempo."],
+  [
+    "Schiena e zona lombare",
+    "Rigidità, fastidi ricorrenti e difficoltà nei movimenti quotidiani.",
+  ],
+  [
+    "Collo e spalle",
+    "Tensioni cervicali, lavoro al computer e limitazione del movimento.",
+  ],
+  ["Postura", "Non una posizione perfetta, ma più libertà e consapevolezza."],
+  ["Sportivi", "Sovraccarichi, recupero e ritorno graduale all'attività."],
+  [
+    "Sciatalgia",
+    "Un approccio prudente per capire cosa irrita la zona e come gestirla.",
+  ],
+  [
+    "Mobilità e prevenzione",
+    "Sedute mirate per mantenere movimento e benessere nel tempo.",
+  ],
 ];
 
 const reviews = [
-  ["Giacomo M.", "Competente, professionale e attento alle indicazioni del paziente. Mi sono sentito seguito con serieta."],
-  ["Marcello V.", "Ho trovato competenza e chiarezza. Ogni passaggio viene spiegato con cura, senza fretta."],
-  ["Alessandro C.", "Gentile, disponibile e molto professionale. Un approccio concreto che aiuta a capire meglio il problema."],
+  [
+    "Giacomo M.",
+    "Competente, professionale e attento alle indicazioni del paziente. Mi sono sentito seguito con serietà.",
+  ],
+  [
+    "Marcello V.",
+    "Ho trovato competenza e chiarezza. Ogni passaggio viene spiegato con cura, senza fretta.",
+  ],
+  [
+    "Alessandro C.",
+    "Gentile, disponibile e molto professionale. Un approccio concreto che aiuta a capire meglio il problema.",
+  ],
 ];
 
 export default function Home() {
@@ -87,7 +125,7 @@ export default function Home() {
             Vivere meglio.
           </h1>
           <p>
-            Osteopatia per chi convive con dolore, rigidita o limitazioni nei
+            Osteopatia per chi convive con dolore, rigidità o limitazioni nei
             movimenti e vuole ritrovare equilibrio e naturalezza.
           </p>
           <div className="hero-actions">
@@ -107,13 +145,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto section">
-        <motion.div {...fadeUp}>
-          <p className="label">Bonfanti Osteopatia</p>
-          <h2>
-            Il movimento che torna naturale, con un lavoro manuale preciso e
-            misurato sulla persona.
-          </h2>
+      <section className="paolo-section section">
+        <motion.div {...fadeUp} className="paolo-copy">
+          <p className="label">Paolo Bonfanti</p>
+          <h2>Una presenza chiara, un lavoro manuale misurato.</h2>
+          <p>
+            In studio il trattamento resta essenziale: ascolto, valutazione e
+            mani al lavoro. Poche parole inutili, più attenzione a come si muove
+            davvero il corpo.
+          </p>
+        </motion.div>
+        <motion.div {...fadeUp} className="paolo-portrait">
+          <Image
+            src={portraitImage}
+            alt="Paolo Bonfanti in studio"
+            fill
+            quality={92}
+            sizes="(max-width: 900px) 100vw, 420px"
+          />
+        </motion.div>
+        <motion.div {...fadeUp} className="paolo-detail">
+          <Image
+            src={neckImage}
+            alt="Dettaglio di trattamento osteopatico"
+            fill
+            quality={90}
+            sizes="(max-width: 900px) 80vw, 300px"
+          />
         </motion.div>
       </section>
 
@@ -153,11 +211,11 @@ export default function Home() {
         <motion.div {...fadeUp} className="section-head-row">
           <div>
             <p className="label">Trattamenti</p>
-            <h2>Quando puo aiutarti l'osteopatia.</h2>
+            <h2>Quando può aiutarti l'osteopatia.</h2>
           </div>
           <p>
-            Una lettura manuale del movimento per affrontare rigidita, fastidi
-            ricorrenti e ritorno graduale all'attivita.
+            Una lettura manuale del movimento per affrontare rigidità, fastidi
+            ricorrenti e ritorno graduale all'attività.
           </p>
         </motion.div>
         <div className="treatment-marquee">
@@ -209,7 +267,7 @@ export default function Home() {
             />
           </div>
           <h3>Prevenzione</h3>
-          <p>Per mantenere mobilita, autonomia e ascolto del proprio corpo.</p>
+          <p>Per mantenere mobilità, autonomia e ascolto del proprio corpo.</p>
         </motion.article>
       </section>
 
@@ -226,7 +284,7 @@ export default function Home() {
               key={name}
             >
               <span>★★★★★</span>
-              <p>“{text}”</p>
+              <p>"{text}"</p>
               <strong>{name}</strong>
             </motion.article>
           ))}
@@ -237,7 +295,7 @@ export default function Home() {
         <motion.div {...fadeUp} className="booking-panel">
           <div>
             <p className="label light">Prenotazione</p>
-            <h2>Prenotare e semplice.</h2>
+            <h2>Prenotare è semplice.</h2>
             <p>
               Scrivi su WhatsApp, racconta brevemente cosa senti e concorda
               giorno e orario direttamente con Paolo Bonfanti.
