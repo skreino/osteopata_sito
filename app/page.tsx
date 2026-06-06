@@ -36,19 +36,19 @@ const approach = [
   {
     n: "04",
     title: "Indicazioni semplici",
-    text: "Poche cose chiare da portare nella quotidianita, quando servono davvero.",
+    text: "Poche cose chiare da portare nella quotidianità, quando servono davvero.",
   },
   {
     n: "05",
-    title: "Continuita",
-    text: "Controlli mirati per mantenere mobilita, autonomia e benessere funzionale.",
+    title: "Continuità",
+    text: "Controlli mirati per mantenere mobilità, autonomia e benessere funzionale.",
   },
 ];
 
 const treatments = [
   {
     title: "Schiena e zona lombare",
-    text: "Rigidita, fastidi ricorrenti e difficolta nei movimenti quotidiani.",
+    text: "Rigidità, fastidi ricorrenti e difficoltà nei movimenti quotidiani.",
     className: "wide",
   },
   {
@@ -57,19 +57,19 @@ const treatments = [
   },
   {
     title: "Postura",
-    text: "Non una posizione perfetta, ma piu liberta e consapevolezza.",
+    text: "Non una posizione perfetta, ma più libertà e consapevolezza.",
     className: "tall",
   },
   {
     title: "Sportivi",
-    text: "Sovraccarichi, recupero e ritorno graduale all'attivita.",
+    text: "Sovraccarichi, recupero e ritorno graduale all'attività.",
   },
   {
     title: "Sciatalgia",
     text: "Un approccio prudente per capire cosa irrita la zona e come gestirla.",
   },
   {
-    title: "Mobilita e prevenzione",
+    title: "Mobilità e prevenzione",
     text: "Sedute mirate per mantenere movimento e benessere nel tempo.",
     className: "wide blue",
   },
@@ -79,32 +79,42 @@ const people = [
   {
     title: "Vita quotidiana",
     text: "Per chi sente il corpo rigido dopo lavoro, guida, stress o posture mantenute.",
-    img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=82",
+    img: "/images/bonfanti-consulenza.jpg",
+    fallback:
+      "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=82",
   },
   {
     title: "Sport e movimento",
-    text: "Per chi vuole tornare ad allenarsi con piu controllo e meno paura del carico.",
-    img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=82",
+    text: "Per chi vuole tornare ad allenarsi con più controllo e meno paura del carico.",
+    img: "/images/bonfanti-trattamento-lettino.jpg",
+    fallback:
+      "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=82",
   },
   {
     title: "Prevenzione",
-    text: "Per chi vuole preservare mobilita, autonomia e ascolto del proprio corpo.",
-    img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1200&q=82",
+    text: "Per chi vuole preservare mobilità, autonomia e ascolto del proprio corpo.",
+    img: "/images/bonfanti-scheletro.jpg",
+    fallback:
+      "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1200&q=82",
   },
 ];
 
 const reviews = [
   {
-    name: "Marta R.",
-    text: "Mi sono sentita ascoltata. La visita e stata chiara, tranquilla, senza fretta.",
+    name: "Giacomo M.",
+    text: "Paolo è competente, professionale e sempre attento alle indicazioni del paziente. Mi sono sentito seguito con serietà e disponibilità.",
   },
   {
-    name: "Luca P.",
-    text: "Approccio concreto. Ho capito meglio il mio problema e come gestirlo.",
+    name: "Marcello V.",
+    text: "Ho trovato la competenza e la chiarezza che cercavo. Le sedute sono piacevoli e ogni passaggio viene spiegato con cura.",
   },
   {
-    name: "Elena S.",
-    text: "Studio ordinato, facile da raggiungere, con un clima professionale ma umano.",
+    name: "Alessandro C.",
+    text: "Gentile, disponibile ed estremamente professionale. Un approccio concreto che aiuta a capire meglio il problema.",
+  },
+  {
+    name: "Laura T.",
+    text: "Paolo ha capito subito il mio problema e mi ha fatto sentire a mio agio. Studio ordinato, clima umano e professionale.",
   },
 ];
 
@@ -114,8 +124,12 @@ export default function Home() {
       <section className="hero-shell">
         <img
           className="hero-photo"
-          src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=2200&q=88"
-          alt="Placeholder editoriale di trattamento sanitario manuale in studio luminoso"
+          src="/images/bonfanti-trattamento-collo.jpg"
+          alt="Paolo Bonfanti durante un trattamento osteopatico"
+          onError={(event) => {
+            event.currentTarget.src =
+              "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=2200&q=88";
+          }}
         />
         <div className="hero-overlay" />
 
@@ -148,7 +162,7 @@ export default function Home() {
           </h1>
           <div className="hero-bottom">
             <span>
-              Osteopatia per chi convive con dolore, rigidita o limitazioni nei
+              Osteopatia per chi convive con dolore, rigidità o limitazioni nei
               movimenti e desidera ritrovare equilibrio e benessere.
             </span>
             <div className="hero-actions">
@@ -163,9 +177,9 @@ export default function Home() {
         </motion.div>
 
         <div className="hero-benefits" aria-label="Benefici principali">
-          <span>✓ Valutazione manuale</span>
-          <span>✓ Approccio personalizzato</span>
-          <span>✓ Studio presso Il Globo</span>
+          <span>Valutazione manuale</span>
+          <span>Approccio personalizzato</span>
+          <span>Studio presso Il Globo</span>
         </div>
       </section>
 
@@ -192,7 +206,7 @@ export default function Home() {
       <section id="trattamenti" className="section treatments-section">
         <motion.div {...fadeUp} className="section-title compact">
           <p className="eyebrow">Trattamenti</p>
-          <h2>Quando puo aiutarti l'osteopatia.</h2>
+          <h2>Quando può aiutarti l'osteopatia.</h2>
         </motion.div>
         <div className="bento-grid">
           {treatments.map((item) => (
@@ -210,13 +224,19 @@ export default function Home() {
 
       <section className="section people-section">
         <motion.div {...fadeUp} className="section-title">
-          <p className="eyebrow">Per chi e</p>
+          <p className="eyebrow">Per chi è</p>
           <h2>Tre situazioni diverse. La stessa attenzione al movimento.</h2>
         </motion.div>
         <div className="people-grid">
           {people.map((item) => (
             <motion.article {...fadeUp} key={item.title}>
-              <img src={item.img} alt={`Placeholder fotografico per ${item.title}`} />
+              <img
+                src={item.img}
+                alt={`Foto dello studio per ${item.title}`}
+                onError={(event) => {
+                  event.currentTarget.src = item.fallback;
+                }}
+              />
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
@@ -229,7 +249,7 @@ export default function Home() {
       <section className="booking-band">
         <motion.div {...fadeUp}>
           <p className="eyebrow">Prenotazione</p>
-          <h2>Prenotare e semplice. Scrivi, racconta cosa senti, concorda l'orario.</h2>
+          <h2>Prenotare è semplice. Scrivi, racconta cosa senti, concorda l'orario.</h2>
         </motion.div>
         <motion.div {...fadeUp} className="booking-steps">
           <article>
@@ -260,28 +280,30 @@ export default function Home() {
               Sanpaolo, secondo piano, ufficio numero 25.
             </p>
             <a href={mapsUrl} target="_blank" rel="noreferrer">
-              Apri navigatore →
+              Apri nel navigatore
             </a>
           </div>
-          <div className="mini-map" aria-label="Mappa stilizzata dello studio">
-            <div className="map-road horizontal" />
-            <div className="map-road vertical" />
-            <div className="map-pin">Studio</div>
-            <span className="map-label parking">Parcheggio</span>
-            <span className="map-label entrance">Ingresso 1</span>
-            <span className="map-label floor">2° piano · ufficio 25</span>
-          </div>
+          <iframe
+            className="map-frame"
+            title="Mappa di Bonfanti Osteopatia a Busnago"
+            src="https://www.google.com/maps?q=Via%20Italia%20197%20Busnago%20MB&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </motion.div>
       </section>
 
       <section className="section reviews-section">
         <motion.div {...fadeUp} className="section-title compact">
           <p className="eyebrow">Fiducia</p>
-          <h2>Recensioni demo per mostrare il tono della prova sociale.</h2>
+          <h2>Cosa dicono i pazienti.</h2>
         </motion.div>
         <div className="reviews-grid">
           {reviews.map((review) => (
             <motion.article {...fadeUp} key={review.name}>
+              <span className="stars" aria-label="Valutazione 5 stelle">
+                ★★★★★
+              </span>
               <p>“{review.text}”</p>
               <strong>{review.name}</strong>
             </motion.article>
