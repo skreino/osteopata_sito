@@ -9,39 +9,36 @@ const facebookUrl =
   "https://www.facebook.com/bonfantiosteopatia/?locale=it_IT";
 const instagramUrl = "https://www.instagram.com/bonfanti_osteopatia/";
 
+const fallbackHero =
+  "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=2200&q=88";
+
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 22 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-90px" },
-  transition: { duration: 0.7, ease: "easeOut" },
+  viewport: { once: true, margin: "-80px" },
+  transition: { duration: 0.65, ease: "easeOut" },
 } as const;
 
 const approach = [
   {
     n: "01",
-    title: "Ascolto reale",
-    text: "Prima dei test manuali: sintomi, abitudini, lavoro, sport e storia personale.",
+    title: "Ascolto",
+    text: "Sintomi, abitudini, lavoro, sport e storia personale prima di qualsiasi trattamento.",
   },
   {
     n: "02",
-    title: "Valutazione del movimento",
-    text: "Il corpo viene osservato nel modo in cui si muove, compensa e protegge.",
+    title: "Valutazione",
+    text: "Il movimento viene osservato per capire dove il corpo compensa e si protegge.",
   },
   {
     n: "03",
-    title: "Trattamento manuale",
-    text: "Tecniche proporzionate alla persona, senza protocolli uguali per tutti.",
-    featured: true,
+    title: "Trattamento",
+    text: "Tecniche manuali proporzionate alla persona, senza protocolli identici per tutti.",
   },
   {
     n: "04",
-    title: "Indicazioni semplici",
-    text: "Poche cose chiare da portare nella quotidianità, quando servono davvero.",
-  },
-  {
-    n: "05",
     title: "Continuità",
-    text: "Controlli mirati per mantenere mobilità, autonomia e benessere funzionale.",
+    text: "Indicazioni semplici e controlli mirati quando servono davvero.",
   },
 ];
 
@@ -58,7 +55,7 @@ const treatments = [
   {
     title: "Postura",
     text: "Non una posizione perfetta, ma più libertà e consapevolezza.",
-    className: "tall",
+    className: "quiet",
   },
   {
     title: "Sportivi",
@@ -71,7 +68,7 @@ const treatments = [
   {
     title: "Mobilità e prevenzione",
     text: "Sedute mirate per mantenere movimento e benessere nel tempo.",
-    className: "wide blue",
+    className: "wide dark",
   },
 ];
 
@@ -118,18 +115,38 @@ const reviews = [
   },
 ];
 
+function Photo({
+  src,
+  fallback,
+  alt,
+  className,
+}: {
+  src: string;
+  fallback: string;
+  alt: string;
+  className?: string;
+}) {
+  return (
+    <img
+      className={className}
+      src={src}
+      alt={alt}
+      onError={(event) => {
+        event.currentTarget.src = fallback;
+      }}
+    />
+  );
+}
+
 export default function Home() {
   return (
     <main>
       <section className="hero-shell">
-        <img
+        <Photo
           className="hero-photo"
           src="/images/bonfanti-trattamento-collo.jpg"
+          fallback={fallbackHero}
           alt="Paolo Bonfanti durante un trattamento osteopatico"
-          onError={(event) => {
-            event.currentTarget.src =
-              "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=2200&q=88";
-          }}
         />
         <div className="hero-overlay" />
 
@@ -160,41 +177,35 @@ export default function Home() {
             <br />
             Vivere meglio.
           </h1>
-          <div className="hero-bottom">
-            <span>
-              Osteopatia per chi convive con dolore, rigidità o limitazioni nei
-              movimenti e desidera ritrovare equilibrio e benessere.
-            </span>
-            <div className="hero-actions">
-              <a className="hero-primary" href={whatsappUrl}>
-                Prenota una visita
-              </a>
-              <a className="hero-secondary" href="#dove-siamo">
-                Scopri lo studio
-              </a>
-            </div>
+          <p className="hero-copy">
+            Osteopatia per chi convive con dolore, rigidità o limitazioni nei
+            movimenti e desidera ritrovare equilibrio e benessere.
+          </p>
+          <div className="hero-actions">
+            <a className="hero-primary" href={whatsappUrl}>
+              Prenota una visita
+            </a>
+            <a className="hero-secondary" href="#dove-siamo">
+              Dove si trova lo studio
+            </a>
           </div>
         </motion.div>
 
-        <div className="hero-benefits" aria-label="Benefici principali">
+        <div className="hero-benefits" aria-label="Informazioni rapide">
           <span>Valutazione manuale</span>
           <span>Approccio personalizzato</span>
-          <span>Studio presso Il Globo</span>
+          <span>Centro Commerciale Il Globo</span>
         </div>
       </section>
 
       <section id="approccio" className="section approach-section">
         <motion.div {...fadeUp} className="section-title">
           <p className="eyebrow">Approccio</p>
-          <h2>Un metodo sobrio, preciso, costruito sulla persona.</h2>
+          <h2>Un metodo preciso, costruito sulla persona.</h2>
         </motion.div>
         <div className="approach-list">
           {approach.map((item) => (
-            <motion.article
-              {...fadeUp}
-              className={item.featured ? "featured" : ""}
-              key={item.n}
-            >
+            <motion.article {...fadeUp} key={item.n}>
               <span>{item.n}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
@@ -222,34 +233,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section people-section">
-        <motion.div {...fadeUp} className="section-title">
-          <p className="eyebrow">Per chi è</p>
-          <h2>Tre situazioni diverse. La stessa attenzione al movimento.</h2>
+      <section className="section studio-section">
+        <motion.div {...fadeUp} className="studio-layout">
+          <div className="studio-copy">
+            <p className="eyebrow">Per chi è</p>
+            <h2>Tre situazioni diverse. La stessa attenzione al movimento.</h2>
+          </div>
+          <div className="studio-photos">
+            {people.map((item) => (
+              <article key={item.title}>
+                <Photo
+                  src={item.img}
+                  fallback={item.fallback}
+                  alt={`Foto dello studio per ${item.title}`}
+                />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </motion.div>
-        <div className="people-grid">
-          {people.map((item) => (
-            <motion.article {...fadeUp} key={item.title}>
-              <img
-                src={item.img}
-                alt={`Foto dello studio per ${item.title}`}
-                onError={(event) => {
-                  event.currentTarget.src = item.fallback;
-                }}
-              />
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </motion.article>
-          ))}
-        </div>
       </section>
 
       <section className="booking-band">
         <motion.div {...fadeUp}>
           <p className="eyebrow">Prenotazione</p>
-          <h2>Prenotare è semplice. Scrivi, racconta cosa senti, concorda l'orario.</h2>
+          <h2>Prenotare è semplice.</h2>
+          <p>
+            Scrivi su WhatsApp, racconta brevemente cosa senti e concorda giorno
+            e orario direttamente con Paolo Bonfanti.
+          </p>
         </motion.div>
         <motion.div {...fadeUp} className="booking-steps">
           <article>
@@ -258,11 +273,11 @@ export default function Home() {
           </article>
           <article>
             <span>02</span>
-            <p>Descrivi brevemente il problema</p>
+            <p>Descrivi il problema</p>
           </article>
           <article>
             <span>03</span>
-            <p>Concorda giorno e orario</p>
+            <p>Concorda l'orario</p>
           </article>
         </motion.div>
         <a className="booking-cta" href={whatsappUrl}>
@@ -294,7 +309,7 @@ export default function Home() {
       </section>
 
       <section className="section reviews-section">
-        <motion.div {...fadeUp} className="section-title compact">
+        <motion.div {...fadeUp} className="reviews-head">
           <p className="eyebrow">Fiducia</p>
           <h2>Cosa dicono i pazienti.</h2>
         </motion.div>
