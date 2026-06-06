@@ -90,7 +90,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% center;
+  object-position: 55% center;
   filter: saturate(0.76) contrast(1.06);
   transform: scale(1.01);
 }
@@ -159,7 +159,7 @@ p {
   z-index: 2;
   left: clamp(28px, 5.4vw, 78px);
   bottom: clamp(128px, 16vh, 176px);
-  width: min(42%, 610px);
+  width: min(62%, 940px);
   color: #fff;
 }
 
@@ -276,7 +276,7 @@ h3 {
 .section {
   max-width: var(--content);
   margin: 0 auto;
-  padding: clamp(92px, 11vw, 150px) 24px;
+  padding: clamp(76px, 9vw, 124px) 24px;
 }
 
 .section-title {
@@ -299,7 +299,7 @@ h3 {
 }
 
 .approach-section {
-  padding-top: clamp(96px, 12vw, 160px);
+  padding-top: clamp(82px, 10vw, 132px);
 }
 
 .approach-list {
@@ -344,15 +344,15 @@ h3 {
 .bento-grid article {
   position: relative;
   display: flex;
-  min-height: 230px;
+  min-height: 218px;
   grid-column: span 4;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 32px;
   background: var(--card);
-  padding: 30px;
+  padding: 28px;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
@@ -365,6 +365,28 @@ h3 {
   border-radius: 999px;
   background: var(--accent);
   opacity: 0.32;
+}
+
+.card-kicker {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  background: rgba(77, 123, 245, 0.08);
+  color: var(--accent);
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bento-grid h3 {
+  margin-bottom: 18px;
+}
+
+.bento-grid p {
+  max-width: 34rem;
 }
 
 .bento-grid article:hover {
@@ -387,6 +409,11 @@ h3 {
 
 .bento-grid article.dark h3 {
   color: #fff;
+}
+
+.bento-grid article.dark .card-kicker {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .bento-grid article.dark p {
@@ -455,12 +482,16 @@ h3 {
   border-radius: 40px;
   background: var(--primary);
   color: #fff;
-  padding: clamp(48px, 7vw, 88px);
+  padding: clamp(46px, 6.5vw, 78px);
   box-shadow: var(--shadow);
 }
 
 .booking-band h2 {
   color: #fff;
+}
+
+.booking-head {
+  max-width: 760px;
 }
 
 .booking-band .eyebrow,
@@ -495,6 +526,19 @@ h3 {
   color: var(--primary);
 }
 
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.booking-phone {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .location-card {
   display: grid;
   grid-template-columns: 0.82fr 1.18fr;
@@ -516,10 +560,30 @@ h3 {
 
 .location-card a {
   display: inline-flex;
-  margin-top: 30px;
-  color: var(--accent);
   font-size: 15px;
   font-weight: 600;
+}
+
+.location-points {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.location-points span {
+  border-top: 1px solid var(--line);
+  color: var(--primary);
+  padding-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.maps-button {
+  margin-top: 30px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 20px;
 }
 
 .map-frame {
@@ -532,42 +596,20 @@ h3 {
 
 .reviews-section {
   padding-top: clamp(54px, 7vw, 100px);
-  overflow: hidden;
 }
 
 .reviews-grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  overflow-x: auto;
-  padding: 0 0 18px;
-  scroll-padding-left: 0;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(77, 123, 245, 0.65) rgba(16, 18, 20, 0.08);
-}
-
-.reviews-grid::-webkit-scrollbar {
-  height: 8px;
-}
-
-.reviews-grid::-webkit-scrollbar-track {
-  border-radius: 999px;
-  background: rgba(16, 18, 20, 0.08);
-}
-
-.reviews-grid::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(77, 123, 245, 0.65);
 }
 
 .reviews-grid article {
-  flex: 0 0 calc((100% - 32px) / 3);
-  min-height: 292px;
+  min-height: 268px;
   border: 1px solid var(--line);
   border-radius: 32px;
   background: var(--card);
   padding: 32px;
-  scroll-snap-align: start;
 }
 
 .reviews-grid article:first-child {
@@ -708,8 +750,8 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .reviews-grid article {
-    flex-basis: calc((100% - 16px) / 2);
+  .reviews-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -770,15 +812,6 @@ h3 {
   .bento-grid,
   .studio-photos {
     grid-template-columns: 1fr;
-  }
-
-  .reviews-grid {
-    margin-right: -16px;
-    padding-right: 16px;
-  }
-
-  .reviews-grid article {
-    flex-basis: min(86vw, 360px);
   }
 
   .bento-grid article {

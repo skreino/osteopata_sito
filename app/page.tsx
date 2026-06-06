@@ -9,36 +9,36 @@ const facebookUrl =
   "https://www.facebook.com/bonfantiosteopatia/?locale=it_IT";
 const instagramUrl = "https://www.instagram.com/bonfanti_osteopatia/";
 
-const fallbackHero =
-  "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=2200&q=88";
+const heroImage =
+  "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=2200&q=88";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 22 },
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-80px" },
-  transition: { duration: 0.65, ease: "easeOut" },
+  transition: { duration: 0.6, ease: "easeOut" },
 } as const;
 
 const approach = [
   {
     n: "01",
     title: "Ascolto",
-    text: "Sintomi, abitudini, lavoro, sport e storia personale prima di qualsiasi trattamento.",
+    text: "Sintomi, abitudini, lavoro, sport e storia personale prima di iniziare.",
   },
   {
     n: "02",
     title: "Valutazione",
-    text: "Il movimento viene osservato per capire dove il corpo compensa e si protegge.",
+    text: "Il movimento viene osservato per capire dove il corpo compensa o si protegge.",
   },
   {
     n: "03",
     title: "Trattamento",
-    text: "Tecniche manuali proporzionate alla persona, senza protocolli identici per tutti.",
+    text: "Tecniche manuali proporzionate alla persona e al momento in cui si trova.",
   },
   {
     n: "04",
-    title: "Continuità",
-    text: "Indicazioni semplici e controlli mirati quando servono davvero.",
+    title: "Indicazioni pratiche",
+    text: "Poche indicazioni chiare da portare nella quotidianità, quando servono davvero.",
   },
 ];
 
@@ -81,7 +81,7 @@ const people = [
   {
     title: "Sport e movimento",
     text: "Per chi vuole tornare ad allenarsi con più controllo e meno paura del carico.",
-    img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=82",
+    img: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=1200&q=82",
   },
   {
     title: "Prevenzione",
@@ -93,19 +93,15 @@ const people = [
 const reviews = [
   {
     name: "Giacomo M.",
-    text: "Paolo è competente, professionale e sempre attento alle indicazioni del paziente. Mi sono sentito seguito con serietà e disponibilità.",
+    text: "Paolo è competente, professionale e attento alle indicazioni del paziente. Mi sono sentito seguito con serietà.",
   },
   {
     name: "Marcello V.",
-    text: "Ho trovato la competenza e la chiarezza che cercavo. Le sedute sono piacevoli e ogni passaggio viene spiegato con cura.",
+    text: "Ho trovato competenza e chiarezza. Ogni passaggio viene spiegato con cura, senza fretta.",
   },
   {
     name: "Alessandro C.",
-    text: "Gentile, disponibile ed estremamente professionale. Un approccio concreto che aiuta a capire meglio il problema.",
-  },
-  {
-    name: "Laura T.",
-    text: "Paolo ha capito subito il mio problema e mi ha fatto sentire a mio agio. Studio ordinato, clima umano e professionale.",
+    text: "Gentile, disponibile e molto professionale. Un approccio concreto che aiuta a capire meglio il problema.",
   },
 ];
 
@@ -127,8 +123,8 @@ export default function Home() {
       <section className="hero-shell">
         <Photo
           className="hero-photo"
-          src={fallbackHero}
-          alt="Paolo Bonfanti durante un trattamento osteopatico"
+          src={heroImage}
+          alt="Trattamento manuale in studio luminoso"
         />
         <div className="hero-overlay" />
 
@@ -149,7 +145,7 @@ export default function Home() {
 
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
@@ -160,15 +156,15 @@ export default function Home() {
             Vivere meglio.
           </h1>
           <p className="hero-copy">
-            Osteopatia per chi convive con dolore, rigidità o limitazioni nei
-            movimenti e desidera ritrovare equilibrio e benessere.
+            Osteopatia a Busnago per chi convive con dolore, rigidità o
+            limitazioni nei movimenti e vuole ritrovare equilibrio e naturalezza.
           </p>
           <div className="hero-actions">
             <a className="hero-primary" href={whatsappUrl}>
               Prenota una visita
             </a>
             <a className="hero-secondary" href="#dove-siamo">
-              Dove si trova lo studio
+              Come raggiungere lo studio
             </a>
           </div>
         </motion.div>
@@ -176,7 +172,7 @@ export default function Home() {
         <div className="hero-benefits" aria-label="Informazioni rapide">
           <span>Valutazione manuale</span>
           <span>Approccio personalizzato</span>
-          <span>Centro Commerciale Il Globo</span>
+          <span>Studio presso Il Globo</span>
         </div>
       </section>
 
@@ -208,6 +204,7 @@ export default function Home() {
               className={item.className ?? ""}
               key={item.title}
             >
+              <span className="card-kicker">Osteopatia</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </motion.article>
@@ -226,7 +223,7 @@ export default function Home() {
               <article key={item.title}>
                 <Photo
                   src={item.img}
-                  alt={`Foto dello studio per ${item.title}`}
+                  alt={`Foto rappresentativa per ${item.title}`}
                 />
                 <div>
                   <h3>{item.title}</h3>
@@ -239,7 +236,7 @@ export default function Home() {
       </section>
 
       <section className="booking-band">
-        <motion.div {...fadeUp}>
+        <motion.div {...fadeUp} className="booking-head">
           <p className="eyebrow">Prenotazione</p>
           <h2>Prenotare è semplice.</h2>
           <p>
@@ -254,16 +251,21 @@ export default function Home() {
           </article>
           <article>
             <span>02</span>
-            <p>Descrivi il problema</p>
+            <p>Racconta il problema</p>
           </article>
           <article>
             <span>03</span>
             <p>Concorda l'orario</p>
           </article>
         </motion.div>
-        <a className="booking-cta" href={whatsappUrl}>
-          Prenota su WhatsApp
-        </a>
+        <div className="booking-actions">
+          <a className="booking-cta" href={whatsappUrl}>
+            Prenota su WhatsApp
+          </a>
+          <a className="booking-phone" href="tel:+393407974751">
+            +39 340 7974751
+          </a>
+        </div>
       </section>
 
       <section id="dove-siamo" className="section location-section">
@@ -272,11 +274,16 @@ export default function Home() {
             <p className="eyebrow">Dove siamo</p>
             <h2>Busnago, dentro il Centro Commerciale Il Globo.</h2>
             <p>
-              Via Italia 197, Busnago MB. Ingresso 1, accanto alla banca Intesa
-              Sanpaolo, secondo piano, ufficio numero 25.
+              Via Italia 197, Busnago MB. Lo studio si trova all'ingresso 1,
+              accanto a Intesa Sanpaolo, al secondo piano, ufficio 25.
             </p>
-            <a href={mapsUrl} target="_blank" rel="noreferrer">
-              Apri nel navigatore
+            <div className="location-points">
+              <span>Parcheggio del centro commerciale</span>
+              <span>Ingresso 1</span>
+              <span>Secondo piano, ufficio 25</span>
+            </div>
+            <a className="maps-button" href={mapsUrl} target="_blank" rel="noreferrer">
+              Apri Google Maps
             </a>
           </div>
           <iframe
