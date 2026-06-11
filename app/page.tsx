@@ -4,11 +4,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 import heroImage from "../immagini/unnamed (8).webp";
-import introImage from "../immagini/unnamed (5).webp";
+import portraitImage from "../immagini/unnamed (9).webp";
 import kneeImage from "../immagini/unnamed (3).webp";
 import neckImage from "../immagini/unnamed (4).webp";
 import skeletonImage from "../immagini/unnamed (1).webp";
-import portraitImage from "../immagini/unnamed (9).webp";
 
 const whatsappUrl = "https://wa.me/393407974751";
 const mapsUrl =
@@ -18,9 +17,9 @@ const facebookUrl =
 const instagramUrl = "https://www.instagram.com/bonfanti_osteopatia/";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 26 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-90px" },
+  viewport: { once: true, margin: "-80px" },
   transition: { duration: 0.65, ease: "easeOut" },
 } as const;
 
@@ -56,7 +55,7 @@ const treatments = [
     "Collo e spalle",
     "Tensioni cervicali, lavoro al computer e limitazione del movimento.",
   ],
-  ["Postura", "Non una posizione perfetta, ma più libertà e consapevolezza."],
+  ["Postura", "Più libertà e consapevolezza, non una posizione perfetta."],
   ["Sportivi", "Sovraccarichi, recupero e ritorno graduale all'attività."],
   [
     "Sciatalgia",
@@ -86,139 +85,162 @@ const reviews = [
 export default function Home() {
   return (
     <main>
-      <section className="hero-frame">
-        <Image
-          src={heroImage}
-          alt="Trattamento osteopatico manuale sul lettino"
-          fill
-          priority
-          quality={94}
-          sizes="100vw"
-        />
-        <div className="hero-shade" />
+      <nav className="site-nav" aria-label="Navigazione principale">
+        <a className="nav-logo" href="#">
+          Bonfanti <span>Osteopatia</span>
+        </a>
+        <div className="nav-links">
+          <a href="#approccio">Approccio</a>
+          <a href="#trattamenti">Trattamenti</a>
+          <a href="#recensioni">Recensioni</a>
+          <a href="#dove-siamo">Studio</a>
+        </div>
+        <a className="nav-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+          Prenota
+        </a>
+      </nav>
 
-        <nav className="nav-floating" aria-label="Navigazione principale">
-          <a className="logo" href="#">
-            Bonfanti Osteopatia
-          </a>
-          <div className="nav-links">
-            <a href="#approccio">Approccio</a>
-            <a href="#trattamenti">Trattamenti</a>
-            <a href="#recensioni">Recensioni</a>
-            <a href="#dove-siamo">Dove siamo</a>
-          </div>
-          <a className="nav-whatsapp" href={whatsappUrl}>
-            WhatsApp
-          </a>
-        </nav>
-
+      <section className="hero">
         <motion.div
-          className="hero-content"
+          className="hero-copy"
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: "easeOut" }}
         >
-          <p className="label light">Osteopata a Busnago</p>
+          <p className="eyebrow">Osteopata a Busnago — Centro Il Globo</p>
           <h1>
-            Muoversi meglio.
+            Muoversi
             <br />
-            Vivere meglio.
+            meglio.
+            <br />
+            <span>Vivere meglio.</span>
           </h1>
-          <p>
+          <p className="hero-sub">
             Osteopatia per chi convive con dolore, rigidità o limitazioni nei
             movimenti e vuole ritrovare equilibrio e naturalezza.
           </p>
           <div className="hero-actions">
-            <a className="button light" href={whatsappUrl}>
+            <a className="btn btn-acid" href={whatsappUrl} target="_blank" rel="noreferrer">
               Prenota una visita
             </a>
-            <a className="button ghost" href="#dove-siamo">
-              Come raggiungere lo studio
+            <a className="btn btn-line" href="#dove-siamo">
+              Come raggiungerci
             </a>
           </div>
         </motion.div>
 
-        <div className="hero-notes">
+        <motion.div
+          className="hero-visual"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+        >
+          <span className="hero-letter" aria-hidden="true">
+            bo
+          </span>
+          <Image
+            src={heroImage}
+            alt="Trattamento osteopatico manuale sul lettino"
+            fill
+            priority
+            quality={94}
+            sizes="(max-width: 900px) 100vw, 50vw"
+          />
+          <div className="hero-badge">
+            <strong>Manuale</strong>
+            <span>valutazione, trattamento, indicazioni</span>
+          </div>
+        </motion.div>
+      </section>
+
+      <div className="signal-strip" aria-hidden="true">
+        <div>
           <span>Valutazione manuale</span>
+          <span>•</span>
           <span>Approccio personalizzato</span>
+          <span>•</span>
           <span>Studio presso Il Globo</span>
+          <span>•</span>
+          <span>Paolo Bonfanti</span>
+          <span>•</span>
+          <span>Busnago MB</span>
+          <span>•</span>
+          <span>Valutazione manuale</span>
+          <span>•</span>
+          <span>Approccio personalizzato</span>
+          <span>•</span>
+          <span>Studio presso Il Globo</span>
+          <span>•</span>
+        </div>
+      </div>
+
+      <section className="metrics-band">
+        <article>
+          <strong>
+            5<span>★</span>
+          </strong>
+          <p>Recensioni sobrie, pazienti seguiti con attenzione e continuità.</p>
+        </article>
+        <article>
+          <strong>
+            6<span>+</span>
+          </strong>
+          <p>Aree di lavoro: schiena, cervicale, postura, sport e prevenzione.</p>
+        </article>
+        <article>
+          <strong>1</strong>
+          <p>Un professionista: sei sempre seguito direttamente da Paolo.</p>
+        </article>
+      </section>
+
+      <section id="approccio" className="section method-section">
+        <motion.div {...fadeUp} className="section-title">
+          <p className="eyebrow">Metodo</p>
+          <h2>Un lavoro manuale. Misurato sul tuo corpo.</h2>
+        </motion.div>
+        <div className="method-grid">
+          <motion.div {...fadeUp} className="method-copy">
+            <p>
+              In studio il trattamento resta essenziale: ascolto, valutazione e
+              mani al lavoro. Poche parole inutili, più attenzione a come si
+              muove davvero il corpo.
+            </p>
+            <div className="step-list">
+              {methods.map(([num, title, text]) => (
+                <article key={num}>
+                  <span>{num}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </motion.div>
+          <motion.div {...fadeUp} className="portrait-card">
+            <Image
+              src={portraitImage}
+              alt="Paolo Bonfanti in studio"
+              fill
+              quality={92}
+              sizes="(max-width: 900px) 100vw, 44vw"
+            />
+            <span>Paolo Bonfanti — Osteopata</span>
+          </motion.div>
         </div>
       </section>
 
-      <section className="paolo-section section">
-        <motion.div {...fadeUp} className="paolo-copy">
-          <p className="label">Paolo Bonfanti</p>
-          <h2>Una presenza chiara, un lavoro manuale misurato.</h2>
-          <p>
-            In studio il trattamento resta essenziale: ascolto, valutazione e
-            mani al lavoro. Poche parole inutili, più attenzione a come si muove
-            davvero il corpo.
-          </p>
-        </motion.div>
-        <motion.div {...fadeUp} className="paolo-portrait">
-          <Image
-            src={portraitImage}
-            alt="Paolo Bonfanti in studio"
-            fill
-            quality={92}
-            sizes="(max-width: 900px) 100vw, 420px"
-          />
-        </motion.div>
-        <motion.div {...fadeUp} className="paolo-detail">
-          <Image
-            src={neckImage}
-            alt="Dettaglio di trattamento osteopatico"
-            fill
-            quality={90}
-            sizes="(max-width: 900px) 80vw, 300px"
-          />
-        </motion.div>
-      </section>
-
-      <section id="approccio" className="section editorial-split">
-        <motion.div {...fadeUp} className="editorial-image tall">
-          <Image
-            src={introImage}
-            alt="Mobilizzazione osteopatica della spalla"
-            fill
-            quality={90}
-            sizes="(max-width: 900px) 100vw, 48vw"
-          />
-        </motion.div>
-        <motion.div {...fadeUp} className="editorial-copy">
-          <p className="label">Approccio</p>
-          <h2>Un metodo essenziale, costruito sul corpo che hai davanti.</h2>
-          <p>
-            Ogni visita parte dall'ascolto e da una valutazione concreta del
-            movimento. Il trattamento non segue un copione: viene adattato alla
-            persona, al dolore e al modo in cui il corpo si protegge.
-          </p>
-          <div className="method-list">
-            {methods.map(([n, title, text]) => (
-              <article key={n}>
-                <span>{n}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </motion.div>
-      </section>
-
-      <section id="trattamenti" className="section treatment-section">
-        <motion.div {...fadeUp} className="section-head-row">
+      <section id="trattamenti" className="section treatments-section">
+        <motion.div {...fadeUp} className="section-title split-title">
           <div>
-            <p className="label">Trattamenti</p>
+            <p className="eyebrow">Trattamenti</p>
             <h2>Quando può aiutarti l'osteopatia.</h2>
           </div>
-          <p>
-            Una lettura manuale del movimento per affrontare rigidità, fastidi
-            ricorrenti e ritorno graduale all'attività.
-          </p>
+          <a className="btn btn-line dark" href={whatsappUrl} target="_blank" rel="noreferrer">
+            Prenota una visita
+          </a>
         </motion.div>
-        <div className="treatment-marquee">
+        <div className="treatments-grid">
           {treatments.map(([title, text], index) => (
             <motion.article {...fadeUp} key={title}>
               <span>0{index + 1}</span>
@@ -229,114 +251,96 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section image-story">
-        <motion.article {...fadeUp}>
-          <div className="story-image">
+      <section className="photo-run">
+        {[
+          [kneeImage, "Valutazione", "Dettaglio di valutazione manuale del ginocchio"],
+          [neckImage, "Trattamento", "Trattamento osteopatico del collo"],
+          [skeletonImage, "Studio", "Spiegazione anatomica in studio"],
+        ].map(([image, label, alt]) => (
+          <motion.article {...fadeUp} key={label as string}>
             <Image
-              src={kneeImage}
-              alt="Dettaglio di valutazione manuale del ginocchio"
+              src={image}
+              alt={alt as string}
               fill
               quality={90}
-              sizes="(max-width: 760px) 100vw, 34vw"
+              sizes="(max-width: 760px) 100vw, 33vw"
             />
-          </div>
-          <h3>Vita quotidiana</h3>
-          <p>Per chi sente il corpo rigido dopo lavoro, guida o posture mantenute.</p>
-        </motion.article>
-        <motion.article {...fadeUp}>
-          <div className="story-image">
-            <Image
-              src={neckImage}
-              alt="Trattamento osteopatico del collo"
-              fill
-              quality={90}
-              sizes="(max-width: 760px) 100vw, 34vw"
-            />
-          </div>
-          <h3>Collo e spalle</h3>
-          <p>Per tensioni cervicali, limitazioni e lavoro prolungato al computer.</p>
-        </motion.article>
-        <motion.article {...fadeUp}>
-          <div className="story-image">
-            <Image
-              src={skeletonImage}
-              alt="Spiegazione anatomica in studio"
-              fill
-              quality={90}
-              sizes="(max-width: 760px) 100vw, 34vw"
-            />
-          </div>
-          <h3>Prevenzione</h3>
-          <p>Per mantenere mobilità, autonomia e ascolto del proprio corpo.</p>
-        </motion.article>
+            <span>{label as string}</span>
+          </motion.article>
+        ))}
       </section>
 
       <section id="recensioni" className="section reviews-section">
-        <motion.div {...fadeUp} className="section-head-center">
-          <p className="label">Fiducia</p>
+        <motion.div {...fadeUp} className="section-title">
+          <p className="eyebrow">Fiducia</p>
           <h2>Cosa dicono i pazienti.</h2>
         </motion.div>
-        <div className="reviews-grid">
-          {reviews.map(([name, text], index) => (
-            <motion.article
-              {...fadeUp}
-              className={index === 1 ? "featured" : ""}
-              key={name}
-            >
+        <div className="review-grid">
+          {reviews.map(([name, text]) => (
+            <motion.article {...fadeUp} key={name}>
               <span>★★★★★</span>
-              <p>"{text}"</p>
+              <p>“{text}”</p>
               <strong>{name}</strong>
             </motion.article>
           ))}
         </div>
       </section>
 
-      <section className="booking-section">
+      <section className="booking-location">
         <motion.div {...fadeUp} className="booking-panel">
-          <div>
-            <p className="label light">Prenotazione</p>
-            <h2>Prenotare è semplice.</h2>
+          <p className="eyebrow dark">Prenotazione</p>
+          <h2>Prenotare è semplice.</h2>
+          <div className="booking-steps">
             <p>
-              Scrivi su WhatsApp, racconta brevemente cosa senti e concorda
-              giorno e orario direttamente con Paolo Bonfanti.
+              <span>1</span> Scrivi su WhatsApp
+            </p>
+            <p>
+              <span>2</span> Racconta brevemente il problema
+            </p>
+            <p>
+              <span>3</span> Concorda giorno e orario con Paolo
             </p>
           </div>
-          <div className="booking-steps">
-            <article>
-              <span>01</span>
-              <p>Scrivi su WhatsApp</p>
-            </article>
-            <article>
-              <span>02</span>
-              <p>Racconta il problema</p>
-            </article>
-            <article>
-              <span>03</span>
-              <p>Concorda l'orario</p>
-            </article>
-          </div>
-          <div className="booking-actions">
-            <a className="button light" href={whatsappUrl}>
-              Prenota su WhatsApp
-            </a>
-            <a href="tel:+393407974751">+39 340 7974751</a>
-          </div>
+          <a className="btn btn-black" href={whatsappUrl} target="_blank" rel="noreferrer">
+            Scrivi su WhatsApp
+          </a>
+          <a className="phone-link" href="tel:+393407974751">
+            +39 340 797 4751
+          </a>
         </motion.div>
-      </section>
 
-      <section id="dove-siamo" className="section location-section">
-        <motion.div {...fadeUp} className="location-copy">
-          <p className="label">Dove siamo</p>
-          <h2>Busnago, dentro il Centro Commerciale Il Globo.</h2>
-          <p>
-            Via Italia 197, Busnago MB. Ingresso 1, accanto a Intesa Sanpaolo,
-            secondo piano, ufficio 25.
-          </p>
-          <a className="button primary" href={mapsUrl} target="_blank" rel="noreferrer">
+        <motion.div {...fadeUp} className="studio-panel">
+          <p className="eyebrow">Dove siamo</p>
+          <h2>Centro Commerciale Il Globo, Busnago.</h2>
+          <dl>
+            <div>
+              <dt>Indirizzo</dt>
+              <dd>Via Italia 197, Busnago MB</dd>
+            </div>
+            <div>
+              <dt>Ingresso</dt>
+              <dd>1 — accanto a Intesa Sanpaolo</dd>
+            </div>
+            <div>
+              <dt>Studio</dt>
+              <dd>Secondo piano, ufficio 25</dd>
+            </div>
+          </dl>
+          <a className="btn btn-line dark" href={mapsUrl} target="_blank" rel="noreferrer">
             Apri Google Maps
           </a>
         </motion.div>
-        <motion.div {...fadeUp} className="map-card">
+      </section>
+
+      <section id="dove-siamo" className="map-section">
+        <motion.div {...fadeUp} className="map-copy">
+          <p className="eyebrow">Come raggiungerci</p>
+          <h2>Busnago, dentro il Centro Commerciale Il Globo.</h2>
+          <p>
+            Ingresso 1, accanto a Intesa Sanpaolo. Secondo piano, ufficio 25.
+          </p>
+        </motion.div>
+        <motion.div {...fadeUp} className="map-frame">
           <iframe
             title="Mappa di Bonfanti Osteopatia a Busnago"
             src="https://www.google.com/maps?q=Via%20Italia%20197%20Busnago%20MB&output=embed"
@@ -347,24 +351,21 @@ export default function Home() {
       </section>
 
       <footer id="contatti" className="site-footer">
-        <div>
-          <a className="footer-logo" href="#">
-            Bonfanti Osteopatia
-          </a>
-          <p>Via Italia 197, Busnago MB</p>
-        </div>
+        <a className="footer-logo" href="#">
+          Bonfanti <span>Osteopatia</span>
+        </a>
         <div className="footer-links">
           <a href={whatsappUrl}>WhatsApp</a>
-          <a href="tel:+393407974751">Telefono</a>
           <a href={facebookUrl}>Facebook</a>
           <a href={instagramUrl}>Instagram</a>
           <a href="/privacy-policy">Privacy</a>
           <a href="/cookie-policy">Cookie</a>
         </div>
+        <p>© 2026 Bonfanti Osteopatia — Busnago MB</p>
       </footer>
 
-      <a className="mobile-cta" href={whatsappUrl}>
-        Prenota su WhatsApp
+      <a className="mobile-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+        WhatsApp
       </a>
     </main>
   );
